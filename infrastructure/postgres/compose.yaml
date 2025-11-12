@@ -1,0 +1,21 @@
+services:
+
+  postgres:
+    container_name: postgres
+    image: postgres:18-alpine
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./conf/postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./init/create_product_example_data.sql:/docker-entrypoint-initdb.d/create_product_example_data.sql
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=ecommerce
+    ports:
+      - "5432:5432"
+    command:
+      - -c
+      - 'config_file=/etc/postgresql/postgresql.conf'
+volumes:
+  postgres_data:
